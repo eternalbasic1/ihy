@@ -106,7 +106,7 @@ function initAudio() {
   if (!audio || !toggle) return;
 
   // Volume: soft background level
-  audio.volume = 0.35;
+  audio.volume = 0.09;
 
   // Start playback on first interaction (muted, then unmute)
   let started = false;

@@ -1,139 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IHY</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IHY</title>
+    <meta name="robots" content="noindex, nofollow" />
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-</head>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
 
-<body>
+  <body>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="bg-glow" aria-hidden="true"></div>
 
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-  <div class="bg-glow" aria-hidden="true"></div>
-
-  <!-- ─── Audio ─────────────────────────────────────────
+    <!-- ─── Audio ─────────────────────────────────────────
        Starts muted (browsers block autoplay with sound).
        JS unmutes it on first user interaction.
        The toggle button lets her mute/unmute manually.
   ──────────────────────────────────────────────────── -->
-  <audio id="bg-audio" src="assets/audio/song.mp3" loop preload="auto" muted></audio>
+    <audio
+      id="bg-audio"
+      src="assets/audio/Tere_jaisa_yaar_kaha.mp3"
+      loop
+      preload="auto"
+      muted
+    ></audio>
 
-  <!-- Minimal mute toggle — bottom right corner -->
-  <button id="audio-toggle" aria-label="Toggle music" title="Toggle music">
-    <span id="audio-icon">♪</span>
-  </button>
+    <!-- Minimal mute toggle — bottom right corner -->
+    <button id="audio-toggle" aria-label="Toggle music" title="Toggle music">
+      <span id="audio-icon">♪</span>
+    </button>
 
-  <main class="page home-page" role="main">
-
-    <!-- ══════════════════════════════════════════
+    <main class="page home-page" role="main">
+      <!-- ══════════════════════════════════════════
          VIEW A — HINT (shown when ?code= is in URL)
          Soft scolding. Tells her to strip the URL.
     ══════════════════════════════════════════ -->
-    <div id="hint-view" style="display:none;" class="hint-content">
+      <div id="hint-view" style="display: none" class="hint-content">
+        <p class="eyebrow anim-fade d1" style="margin-bottom: 2rem">
+          — you actually came.
+        </p>
 
-      <p class="eyebrow anim-fade d1" style="margin-bottom:2rem;">— you actually came.</p>
+        <h1 class="hint-hook anim-up d2">You followed it<br />all the way.</h1>
 
-      <h1 class="hint-hook anim-up d2">
-        You followed it<br>all the way.
-      </h1>
+        <p class="hint-body anim-fade d3">
+          Most people would have stopped somewhere earlier — at the first
+          question, the first uncertainty.<br /><br />
+          You didn't. You just kept going,
+          <em>without asking if it would be worth it.</em><br /><br />
+          I've been thinking about that.
+        </p>
 
-      <p class="hint-body anim-fade d3">
-        Most people would have stopped somewhere earlier —
-        at the first question, the first uncertainty.<br><br>
-        You didn't. You just kept going,
-        <em>without asking if it would be worth it.</em><br><br>
-        I've been thinking about that.
-      </p>
-
-      <!-- URL visual — the metaphor: clean domain = what's real, long code = the noise/months of silence -->
-      <div class="anim-fade d4">
-        <div class="url-strip" role="img" aria-label="URL breakdown">
-          <span class="url-keep">ihy.houseofdarmoji.com</span>
-          <span class="url-slash">?code=</span>
-          <span class="url-code" id="url-code-span">
-            <span id="url-code-text">···</span>
-          </span>
+        <!-- URL visual — the metaphor: clean domain = what's real, long code = the noise/months of silence -->
+        <div class="anim-fade d4">
+          <div class="url-strip" role="img" aria-label="URL breakdown">
+            <span class="url-keep">ihy.houseofdarmoji.com</span>
+            <span class="url-slash">?code=</span>
+            <span class="url-code" id="url-code-span">
+              <span id="url-code-text">···</span>
+            </span>
+          </div>
         </div>
+
+        <p class="hint-direction anim-fade d5">
+          Three months is a long time<br />
+          for noise to sit between people.<br /><br />
+          Not all of this address is meant to stay. There's a quieter version of
+          where you are. It's been there the whole time.
+        </p>
+
+        <!-- Just the domain. No arrow. She'll figure it out. -->
+        <a class="hint-cta anim-fade d6" href="?" id="go-domain-btn">
+          ihy.houseofdarmoji.com
+        </a>
       </div>
 
-      <p class="hint-direction anim-fade d5">
-        Three months is a long time<br>
-        for noise to sit between people.<br><br>
-        Not all of this address is meant to stay.
-        There's a quieter version of where you are.
-        It's been there the whole time.
-      </p>
-
-      <!-- Just the domain. No arrow. She'll figure it out. -->
-      <a class="hint-cta anim-fade d6" href="?" id="go-domain-btn">
-        ihy.houseofdarmoji.com
-      </a>
-
-    </div>
-
-    <!-- ══════════════════════════════════════════
+      <!-- ══════════════════════════════════════════
          VIEW B — DECODE FORM (shown at bare domain)
          She made it here by herself.
     ══════════════════════════════════════════ -->
-    <div id="form-view" style="display:none;">
+      <div id="form-view" style="display: none">
+        <p class="eyebrow anim-fade d1" style="margin-bottom: 1.8rem">
+          — you stripped it down.
+        </p>
 
-      <p class="eyebrow anim-fade d1" style="margin-bottom:1.8rem;">
-        — you stripped it down.
-      </p>
+        <h1 class="home-heading anim-up d2">
+          You're <span class="accent">halfway</span> through.
+        </h1>
 
-      <h1 class="home-heading anim-up d2">
-        You're <span class="accent">halfway</span> through.
-      </h1>
+        <!-- One line. Implies she already did the harder half — stripped the noise. -->
+        <p class="home-subtext anim-fade d3">
+          One half was deciding to come back.
+        </p>
 
-      <!-- One line. Implies she already did the harder half — stripped the noise. -->
-      <p class="home-subtext anim-fade d3">
-        One half was deciding to come back.
-      </p>
+        <div class="input-group anim-fade d4">
+          <!-- No label — the blank box is the clue -->
+          <input
+            type="text"
+            id="code-input"
+            class="code-input"
+            placeholder="···"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Enter the code"
+          />
+          <p
+            class="error-text hidden"
+            id="error-text"
+            role="alert"
+            aria-live="polite"
+          ></p>
+        </div>
 
-      <div class="input-group anim-fade d4">
-        <!-- No label — the blank box is the clue -->
-        <input
-          type="text"
-          id="code-input"
-          class="code-input"
-          placeholder="···"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"
-          aria-label="Enter the code"
-        />
-        <p class="error-text hidden" id="error-text" role="alert" aria-live="polite"></p>
+        <div class="anim-fade d5">
+          <button class="btn" id="reveal-btn" type="button">Open</button>
+        </div>
       </div>
 
-      <div class="anim-fade d5">
-        <button class="btn" id="reveal-btn" type="button">Open</button>
-      </div>
-
-    </div>
-
-    <!-- ══════════════════════════════════════════
+      <!-- ══════════════════════════════════════════
          VIEW C — DECODED MESSAGE
          Hidden until successful decode.
     ══════════════════════════════════════════ -->
-    <div id="message-section" role="region" aria-label="Birthday message" aria-live="polite">
-      <p class="message-eyebrow">— decoded.</p>
-      <div id="decoded-lines"></div>
-    </div>
+      <div
+        id="message-section"
+        role="region"
+        aria-label="Birthday message"
+        aria-live="polite"
+      >
+        <p class="message-eyebrow">— decoded.</p>
+        <div id="decoded-lines"></div>
+      </div>
+    </main>
 
-  </main>
+    <script>
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+    </script>
 
-  <script>
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
-  </script>
-
-  <script src="assets/js/main.js"></script>
-</body>
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>
