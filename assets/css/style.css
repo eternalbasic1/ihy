@@ -445,6 +445,46 @@ body.visible { opacity: 1; }
   z-index: 0;
 }
 
+/* ─── Audio Toggle ───────────────────────────── */
+#audio-toggle {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  z-index: 100;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--border-dim);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, color 0.3s ease;
+  outline: none;
+}
+
+#audio-toggle:hover {
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+#audio-toggle.playing {
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+#audio-toggle.playing #audio-icon {
+  display: inline-block;
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1);    }
+  50%       { opacity: 1;   transform: scale(1.15); }
+}
+
 /* ─── Responsive ─────────────────────────────── */
 @media (max-width: 480px) {
   .url-strip {

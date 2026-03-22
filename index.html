@@ -18,6 +18,18 @@
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
   <div class="bg-glow" aria-hidden="true"></div>
 
+  <!-- ─── Audio ─────────────────────────────────────────
+       Starts muted (browsers block autoplay with sound).
+       JS unmutes it on first user interaction.
+       The toggle button lets her mute/unmute manually.
+  ──────────────────────────────────────────────────── -->
+  <audio id="bg-audio" src="assets/audio/song.mp3" loop preload="auto" muted></audio>
+
+  <!-- Minimal mute toggle — bottom right corner -->
+  <button id="audio-toggle" aria-label="Toggle music" title="Toggle music">
+    <span id="audio-icon">♪</span>
+  </button>
+
   <main class="page home-page" role="main">
 
     <!-- ══════════════════════════════════════════
@@ -26,23 +38,22 @@
     ══════════════════════════════════════════ -->
     <div id="hint-view" style="display:none;" class="hint-content">
 
-      <p class="eyebrow anim-fade d1" style="margin-bottom:2rem;">— you clicked.</p>
+      <!-- CUSTOMIZE: eyebrow — keep it brief and observational -->
+      <p class="eyebrow anim-fade d1" style="margin-bottom:2rem;">— interesting.</p>
 
-      <!-- CUSTOMIZE: opening hook -->
+      <!-- CUSTOMIZE: opening hook — one quiet observation, not a lesson -->
       <h1 class="hint-hook anim-up d2">
-        That's a start.<br>But only that.
+        You followed<br>the whole address.
       </h1>
 
-      <!-- CUSTOMIZE: soft scolding body -->
+      <!-- CUSTOMIZE: body — no instructions, just a nudge disguised as an observation -->
       <p class="hint-body anim-fade d3">
-        You opened what was handed to you
-        without pausing to wonder
-        <em>what it actually is.</em>
-        <br><br>
-        Still doing that, huh.
+        Most people would have stopped at the domain.<br>
+        You kept going — all the way to the end,
+        <em>without once wondering why it was so long.</em>
       </p>
 
-      <!-- URL visual — JS fills in the encoded segment -->
+      <!-- URL visual — shown without explanation. Let her stare at it. -->
       <div class="anim-fade d4">
         <div class="url-strip" role="img" aria-label="URL breakdown">
           <span class="url-keep">ihy.houseofdarmoji.com</span>
@@ -53,17 +64,17 @@
         </div>
       </div>
 
-      <!-- CUSTOMIZE: direction text -->
+      <!-- CUSTOMIZE: direction — cryptic, no explicit steps, just an implication -->
       <p class="hint-direction anim-fade d5">
-        Look at the address bar.<br>
-        Now remove everything after <strong>?code=</strong><br><br>
-        What you're looking for
-        lives at <strong>the beginning</strong>.
+        Not everything in a link is meant to stay.<br><br>
+        There's a shorter version of where you are right now.
+        The part that actually matters
+        has been there from the beginning.
       </p>
 
-      <!-- Subtle nudge link -->
+      <!-- The bare domain as a link — no arrow, no label. Just sitting there. -->
       <a class="hint-cta anim-fade d6" href="?" id="go-domain-btn">
-        ihy.houseofdarmoji.com &nbsp;→
+        ihy.houseofdarmoji.com
       </a>
 
     </div>
@@ -74,39 +85,39 @@
     ══════════════════════════════════════════ -->
     <div id="form-view" style="display:none;">
 
+      <!-- CUSTOMIZE: eyebrow — quiet acknowledgment that she made it -->
       <p class="eyebrow anim-fade d1" style="margin-bottom:1.8rem;">
-        — ihy.houseofdarmoji.com
+        — there you are.
       </p>
 
-      <!-- CUSTOMIZE: "50% there" heading -->
+      <!-- CUSTOMIZE: heading — keep the 50% concept but let it land on its own -->
       <h1 class="home-heading anim-up d2">
-        You're <span class="accent">50%</span> there.
+        You're <span class="accent">halfway</span> through.
       </h1>
 
-      <!-- CUSTOMIZE: instruction subtext -->
+      <!-- CUSTOMIZE: subtext — one line, trusts she already knows what to do next -->
       <p class="home-subtext anim-fade d3">
-        You found the door.<br>
-        The other half is in what you copied from the link.
+        One half was getting here.
       </p>
 
       <div class="input-group anim-fade d4">
-        <label class="input-label" for="code-input">Paste the code</label>
+        <!-- No label — the blank box is the clue -->
         <input
           type="text"
           id="code-input"
           class="code-input"
-          placeholder="the thing from the link…"
+          placeholder="···"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
           spellcheck="false"
-          aria-label="Paste the encoded code from the link"
+          aria-label="Enter the code"
         />
         <p class="error-text hidden" id="error-text" role="alert" aria-live="polite"></p>
       </div>
 
       <div class="anim-fade d5">
-        <button class="btn" id="reveal-btn" type="button">Reveal</button>
+        <button class="btn" id="reveal-btn" type="button">Open</button>
       </div>
 
     </div>

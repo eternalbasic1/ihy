@@ -9,8 +9,8 @@
 
 /* ─── Easter egg ─────────────────────────────── */
 console.log(
-  '%cYou found another clue 🙂',
-  'color:#c9a96e; font-family:serif; font-size:14px; padding:8px 0;'
+  "%cYou found another clue 🙂",
+  "color:#c9a96e; font-family:serif; font-size:14px; padding:8px 0;",
 );
 
 /* ════════════════════════════════════════════════
@@ -24,14 +24,14 @@ console.log(
      ""      → empty string = breathing gap
    ════════════════════════════════════════════════ */
 const BIRTHDAY_MESSAGE = [
-  '[dim]Some conversations pause,',
-  '[dim]but good wishes don\'t.',
-  '',
-  '[dim]So here it is —',
-  '',
-  '[wish]Happy Birthday.',
-  '',
-  '[sign]— Someone who still says IHY 🤌',
+  "[dim]Some conversations pause,",
+  "[dim]but good wishes don't.",
+  "",
+  "[dim]So here it is —",
+  "",
+  "[wish]Happy Birthday Idiot.",
+  "",
+  "[sign]— Someone who still says IHY 🤌",
 ];
 
 /*
@@ -56,14 +56,18 @@ const BIRTHDAY_MESSAGE = [
 const USE_DECODED_AS_MESSAGE = false;
 
 /* ─── Init ───────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   // Fade page in
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    document.body.classList.add('visible');
-  }));
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      document.body.classList.add("visible");
+    }),
+  );
+
+  initAudio();
 
   const params = new URLSearchParams(window.location.search);
-  const code   = params.get('code');
+  const code = params.get("code");
 
   if (code) {
     showHintView(code);
@@ -73,32 +77,109 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ════════════════════════════════════════════════
+   AUDIO
+   Browsers block autoplay with sound, so we start
+   muted and unmute on the first user interaction
+   (click, keydown, scroll — whatever comes first).
+   The toggle button then lets her control it.
+   ════════════════════════════════════════════════ */
+function initAudio() {
+  const audio = document.getElementById("bg-audio");
+  const toggle = document.getElementById("audio-toggle");
+  const icon = document.getElementById("audio-icon");
+
+  if (!audio || !toggle) return;
+
+  // Volume: soft background level
+  audio.volume = 0.35;
+
+  // Start playback on first interaction (muted, then unmute)
+  let started = false;
+
+  function startOnInteraction() {
+    if (started) return;
+    started = true;
+
+    audio.muted = false;
+    audio
+      .play()
+      .then(() => {
+        toggle.classList.add("playing");
+      })
+      .catch(() => {
+        // Autoplay still blocked — user will need to tap the toggle
+      });
+
+    document.removeEventListener("click", startOnInteraction);
+    document.removeEventListener("keydown", startOnInteraction);
+    document.removeEventListener("scroll", startOnInteraction);
+  }
+
+  document.addEventListener("click", startOnInteraction, { once: true });
+  document.addEventListener("keydown", startOnInteraction, { once: true });
+  document.addEventListener("scroll", startOnInteraction, { once: true });
+
+  // Also start immediately (will be muted until interaction)
+  audio.play().catch(() => {});
+
+  // Toggle button — mute / unmute
+  toggle.addEventListener("click", (e) => {
+    e.stopPropagation(); // don't double-trigger startOnInteraction
+
+    if (!started) {
+      // First click is on the toggle itself — start & unmute
+      started = true;
+      audio.muted = false;
+      audio
+        .play()
+        .then(() => {
+          toggle.classList.add("playing");
+          icon.textContent = "♪";
+        })
+        .catch(() => {});
+      return;
+    }
+
+    if (audio.muted || audio.paused) {
+      audio.muted = false;
+      audio.play();
+      toggle.classList.add("playing");
+      icon.textContent = "♪";
+    } else {
+      audio.muted = true;
+      toggle.classList.remove("playing");
+      icon.textContent = "♩";
+    }
+  });
+}
+
+/* ════════════════════════════════════════════════
    VIEW A — HINT
    Shown when ?code= is present in the URL.
    ════════════════════════════════════════════════ */
 function showHintView(code) {
-  const view = document.getElementById('hint-view');
-  view.style.display = 'block';
+  const view = document.getElementById("hint-view");
+  view.style.display = "block";
 
   // Fill in the code display (truncate if very long)
-  const codeEl = document.getElementById('url-code-text');
+  const codeEl = document.getElementById("url-code-text");
   if (codeEl) {
-    codeEl.textContent = code.length > 32 ? code.slice(0, 30) + '…' : code;
+    codeEl.textContent = code.length > 32 ? code.slice(0, 30) + "…" : code;
   }
 
   // After animations settle, animate strikethrough on the code
   setTimeout(() => {
-    const span = document.getElementById('url-code-span');
-    if (span) span.classList.add('struck');
+    const span = document.getElementById("url-code-span");
+    if (span) span.classList.add("struck");
   }, 1600);
 
   // "→" link strips the code and goes to clean URL
-  const goBtn = document.getElementById('go-domain-btn');
+  const goBtn = document.getElementById("go-domain-btn");
   if (goBtn) {
     // Build the bare origin URL (works locally and in production)
     const bare = window.location.origin + window.location.pathname;
     goBtn.href = bare;
-    goBtn.addEventListener('click', (e) => {
+    goBtn.addEventListener("click", (e) => {
       e.preventDefault();
       navigateTo(bare);
     });
@@ -110,51 +191,54 @@ function showHintView(code) {
    Shown when no ?code= param.
    ════════════════════════════════════════════════ */
 function showFormView() {
-  const view      = document.getElementById('form-view');
-  const input     = document.getElementById('code-input');
-  const btn       = document.getElementById('reveal-btn');
-  const errorText = document.getElementById('error-text');
+  const view = document.getElementById("form-view");
+  const input = document.getElementById("code-input");
+  const btn = document.getElementById("reveal-btn");
+  const errorText = document.getElementById("error-text");
 
-  view.style.display = 'block';
+  view.style.display = "block";
 
   if (!btn || !input) return;
 
   // Enter key submits
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') tryDecode();
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") tryDecode();
   });
 
   // Clear error on new input
-  input.addEventListener('input', () => {
-    input.classList.remove('error');
-    setError('');
+  input.addEventListener("input", () => {
+    input.classList.remove("error");
+    setError("");
   });
 
-  btn.addEventListener('click', tryDecode);
+  btn.addEventListener("click", tryDecode);
 
   function tryDecode() {
     const raw = input.value.trim();
 
     if (!raw) {
-      setError('Paste the code from the link first.');
-      input.classList.add('error');
+      setError("You know what goes here.");
+      input.classList.add("error");
       input.focus();
       return;
     }
 
     // Attempt base64 decode
-    let decoded = '';
+    let decoded = "";
     try {
       decoded = atob(raw);
     } catch (_) {
-      setError("That doesn't look right. Check the link again.");
-      input.classList.add('error');
+      setError("That's not it.");
+      input.classList.add("error");
       return;
     }
 
     // Valid base64 — reveal
     const lines = USE_DECODED_AS_MESSAGE
-      ? decoded.split('\n').filter(Boolean).map((l) => l)
+      ? decoded
+          .split("\n")
+          .filter(Boolean)
+          .map((l) => l)
       : BIRTHDAY_MESSAGE;
 
     revealMessage(lines);
@@ -163,7 +247,7 @@ function showFormView() {
   function setError(msg) {
     if (!errorText) return;
     errorText.textContent = msg;
-    errorText.classList.toggle('hidden', !msg);
+    errorText.classList.toggle("hidden", !msg);
   }
 }
 
@@ -173,40 +257,45 @@ function showFormView() {
    ════════════════════════════════════════════════ */
 function revealMessage(lines) {
   // Fade out form
-  const formView = document.getElementById('form-view');
-  formView.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
-  formView.style.opacity    = '0';
-  formView.style.transform  = 'translateY(-14px)';
+  const formView = document.getElementById("form-view");
+  formView.style.transition = "opacity 0.45s ease, transform 0.45s ease";
+  formView.style.opacity = "0";
+  formView.style.transform = "translateY(-14px)";
 
   setTimeout(() => {
-    formView.style.display = 'none';
+    formView.style.display = "none";
 
-    const sec = document.getElementById('message-section');
-    sec.style.display = 'block';
+    const sec = document.getElementById("message-section");
+    sec.style.display = "block";
 
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      sec.classList.add('faded-in');
-      renderLines(lines, () => {
-        setTimeout(startConfetti, 500);
-      });
-    }));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        sec.classList.add("faded-in");
+        renderLines(lines, () => {
+          setTimeout(startConfetti, 500);
+        });
+      }),
+    );
   }, 380);
 }
 
 /* ─── Line renderer ──────────────────────────── */
 function renderLines(lines, onDone) {
-  const container = document.getElementById('decoded-lines');
+  const container = document.getElementById("decoded-lines");
   if (!container) return;
 
-  container.innerHTML = '';
+  container.innerHTML = "";
 
   const formatted = lines.map((raw) => {
-    if (!raw || raw === '') return { cls: 'decoded-line break', text: '' };
+    if (!raw || raw === "") return { cls: "decoded-line break", text: "" };
     const s = String(raw);
-    if (s.startsWith('[dim]'))  return { cls: 'decoded-line dim',  text: s.slice(5) };
-    if (s.startsWith('[wish]')) return { cls: 'decoded-line wish', text: s.slice(6) };
-    if (s.startsWith('[sign]')) return { cls: 'decoded-line sign', text: s.slice(6) };
-    return { cls: 'decoded-line', text: s };
+    if (s.startsWith("[dim]"))
+      return { cls: "decoded-line dim", text: s.slice(5) };
+    if (s.startsWith("[wish]"))
+      return { cls: "decoded-line wish", text: s.slice(6) };
+    if (s.startsWith("[sign]"))
+      return { cls: "decoded-line sign", text: s.slice(6) };
+    return { cls: "decoded-line", text: s };
   });
 
   let i = 0;
@@ -218,22 +307,24 @@ function renderLines(lines, onDone) {
     }
 
     const item = formatted[i++];
-    const el   = document.createElement('p');
-    el.className   = item.cls;
+    const el = document.createElement("p");
+    el.className = item.cls;
     el.textContent = item.text;
-    if (!item.text) el.setAttribute('aria-hidden', 'true');
+    if (!item.text) el.setAttribute("aria-hidden", "true");
     container.appendChild(el);
 
     // Break lines appear instantly (they're just spacing)
-    if (item.cls.includes('break')) {
+    if (item.cls.includes("break")) {
       setTimeout(next, 200);
       return;
     }
 
     // Trigger CSS transition
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      el.classList.add('visible');
-    }));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        el.classList.add("visible");
+      }),
+    );
 
     setTimeout(next, 850);
   }
@@ -243,37 +334,46 @@ function renderLines(lines, onDone) {
 
 /* ─── Smooth navigation ──────────────────────── */
 function navigateTo(url) {
-  document.body.style.transition = 'opacity 0.4s ease';
-  document.body.style.opacity    = '0';
-  setTimeout(() => { window.location.href = url; }, 450);
+  document.body.style.transition = "opacity 0.4s ease";
+  document.body.style.opacity = "0";
+  setTimeout(() => {
+    window.location.href = url;
+  }, 450);
 }
 
 /* ─── Confetti ───────────────────────────────── */
 function startConfetti() {
-  const canvas = document.getElementById('confetti-canvas');
+  const canvas = document.getElementById("confetti-canvas");
   if (!canvas) return;
 
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
 
   function resize() {
-    canvas.width  = window.innerWidth;
+    canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener("resize", resize);
 
-  const palette = ['#c9a96e', '#e8e4de', '#8a8680', '#a87d4a', '#d4b87a', '#9e9088'];
+  const palette = [
+    "#c9a96e",
+    "#e8e4de",
+    "#8a8680",
+    "#a87d4a",
+    "#d4b87a",
+    "#9e9088",
+  ];
 
   const particles = Array.from({ length: 50 }, () => ({
-    x:             Math.random() * window.innerWidth,
-    y:             Math.random() * window.innerHeight - window.innerHeight * 0.4,
-    w:             Math.random() * 6 + 2,
-    h:             Math.random() * 3 + 1,
-    color:         palette[Math.floor(Math.random() * palette.length)],
-    speed:         Math.random() * 0.5 + 0.18,
-    drift:         (Math.random() - 0.5) * 0.3,
-    opacity:       Math.random() * 0.45 + 0.1,
-    rotation:      Math.random() * Math.PI * 2,
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight - window.innerHeight * 0.4,
+    w: Math.random() * 6 + 2,
+    h: Math.random() * 3 + 1,
+    color: palette[Math.floor(Math.random() * palette.length)],
+    speed: Math.random() * 0.5 + 0.18,
+    drift: (Math.random() - 0.5) * 0.3,
+    opacity: Math.random() * 0.45 + 0.1,
+    rotation: Math.random() * Math.PI * 2,
     rotationSpeed: (Math.random() - 0.5) * 0.018,
   }));
 
@@ -287,8 +387,8 @@ function startConfetti() {
       ctx.fillStyle = p.color;
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
-      p.y        += p.speed;
-      p.x        += p.drift;
+      p.y += p.speed;
+      p.x += p.drift;
       p.rotation += p.rotationSpeed;
       if (p.y > canvas.height + 10) {
         p.y = -10;
