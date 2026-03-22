@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHY</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="page home-page" role="main">
+
+    <!-- ══════════════════════════════════════════
+         VIEW A — HINT (shown when ?code= is in URL)
+         Soft scolding. Tells her to strip the URL.
+    ══════════════════════════════════════════ -->
+    <div id="hint-view" style="display:none;" class="hint-content">
+
+      <p class="eyebrow anim-fade d1" style="margin-bottom:2rem;">— you clicked.</p>
+
+      <!-- CUSTOMIZE: opening hook -->
+      <h1 class="hint-hook anim-up d2">
+        That's a start.<br>But only that.
+      </h1>
+
+      <!-- CUSTOMIZE: soft scolding body -->
+      <p class="hint-body anim-fade d3">
+        You opened what was handed to you
+        without pausing to wonder
+        <em>what it actually is.</em>
+        <br><br>
+        Still doing that, huh.
+      </p>
+
+      <!-- URL visual — JS fills in the encoded segment -->
+      <div class="anim-fade d4">
+        <div class="url-strip" role="img" aria-label="URL breakdown">
+          <span class="url-keep">ihy.houseofdarmoji.com</span>
+          <span class="url-slash">?code=</span>
+          <span class="url-code" id="url-code-span">
+            <span id="url-code-text">···</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- CUSTOMIZE: direction text -->
+      <p class="hint-direction anim-fade d5">
+        Look at the address bar.<br>
+        Now remove everything after <strong>?code=</strong><br><br>
+        What you're looking for
+        lives at <strong>the beginning</strong>.
+      </p>
+
+      <!-- Subtle nudge link -->
+      <a class="hint-cta anim-fade d6" href="?" id="go-domain-btn">
+        ihy.houseofdarmoji.com &nbsp;→
+      </a>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         VIEW B — DECODE FORM (shown at bare domain)
+         She made it here by herself.
+    ══════════════════════════════════════════ -->
+    <div id="form-view" style="display:none;">
+
+      <p class="eyebrow anim-fade d1" style="margin-bottom:1.8rem;">
+        — ihy.houseofdarmoji.com
+      </p>
+
+      <!-- CUSTOMIZE: "50% there" heading -->
+      <h1 class="home-heading anim-up d2">
+        You're <span class="accent">50%</span> there.
+      </h1>
+
+      <!-- CUSTOMIZE: instruction subtext -->
+      <p class="home-subtext anim-fade d3">
+        You found the door.<br>
+        The other half is in what you copied from the link.
+      </p>
+
+      <div class="input-group anim-fade d4">
+        <label class="input-label" for="code-input">Paste the code</label>
+        <input
+          type="text"
+          id="code-input"
+          class="code-input"
+          placeholder="the thing from the link…"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Paste the encoded code from the link"
+        />
+        <p class="error-text hidden" id="error-text" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="anim-fade d5">
+        <button class="btn" id="reveal-btn" type="button">Reveal</button>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         VIEW C — DECODED MESSAGE
+         Hidden until successful decode.
+    ══════════════════════════════════════════ -->
+    <div id="message-section" role="region" aria-label="Birthday message" aria-live="polite">
+      <p class="message-eyebrow">— decoded.</p>
+      <div id="decoded-lines"></div>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+  </script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

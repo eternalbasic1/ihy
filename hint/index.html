@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHY</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+
+<body>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="page hint-page" role="main">
+    <div class="hint-content">
+
+      <!-- Eyebrow -->
+      <p class="eyebrow anim-fade d1" style="margin-bottom:2rem;">
+        — you clicked.
+      </p>
+
+      <!-- ═══════════════════════════════════════
+           CUSTOMIZE: opening hook
+           ═══════════════════════════════════════ -->
+      <h1 class="hint-hook anim-up d2">
+        That's a start.<br>But only that.
+      </h1>
+
+      <!-- ═══════════════════════════════════════
+           CUSTOMIZE: soft scolding body text
+           Keep it light, playful, not mean.
+           ═══════════════════════════════════════ -->
+      <p class="hint-body anim-fade d3">
+        You opened what was handed to you
+        without pausing to wonder
+        <em>what it actually is.</em>
+        <br><br>
+        Still doing that, huh.
+      </p>
+
+      <!-- URL visual — JS fills in the encoded path -->
+      <div class="anim-fade d4">
+        <div class="url-strip" aria-label="URL breakdown" role="img">
+          <span class="url-keep">ihy.houseofdarmoji.com</span>
+          <span class="url-slash" id="url-slash-span">/</span>
+          <span class="url-code" id="url-code-span">
+            <span id="url-code-text">···</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           CUSTOMIZE: direction text
+           ═══════════════════════════════════════ -->
+      <p class="hint-direction anim-fade d5">
+        Look at the address bar.<br>
+        Now remove everything after the first slash.<br><br>
+        What you're looking for
+        lives at <strong>the beginning</strong>.
+      </p>
+
+      <!-- Link to home — looks subtle, acts as a nudge -->
+      <a
+        class="hint-cta anim-fade d6"
+        href="/"
+        id="go-domain-btn"
+        aria-label="Go to the home domain"
+      >
+        ihy.houseofdarmoji.com &nbsp;→
+      </a>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+  </script>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
