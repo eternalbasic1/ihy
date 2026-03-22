@@ -24,14 +24,29 @@ console.log(
      ""      → empty string = breathing gap
    ════════════════════════════════════════════════ */
 const BIRTHDAY_MESSAGE = [
-  "[dim]Some conversations pause,",
-  "[dim]but good wishes don't.",
+  "[dim]I took too long.",
+  "[dim]That's on me.",
   "",
-  "[dim]So here it is —",
+  "[dim]Three months of being too angry to call.",
+  "[dim]And every time I opened WhatsApp,",
+  "[dim]your chat sitting right there — unread —",
+  "[dim]made it worse somehow.",
   "",
-  "[wish]Happy Birthday Idiot.",
+  "[dim]But today felt different.",
+  "[dim]I don't know if you're still waiting for anything.",
+  "[dim]Maybe you stopped a while ago.",
+  "[dim]Either way — this is just what I had.",
   "",
-  "[sign]— Someone who still says IHY 🤌",
+  "[dim]So — unconditionally —",
+  "",
+  "[wish]Happy Birthday, Idiot.",
+  "",
+  "[dim]There could be 10,000 things that could go wrong",
+  "[dim]before this message reaches you.",
+  "[dim]Maybe the universe decided this was one",
+  "[dim]that shouldn't stay lost.",
+  "",
+  "[sign]I HATE YOU so much 🤌",
 ];
 
 /*
@@ -213,6 +228,10 @@ function showFormView() {
 
   btn.addEventListener("click", tryDecode);
 
+  // The one and only valid code.
+  // Decodes to: "Happy Birthday. IHY 💌"
+  const VALID_CODE = "SGFwcHkgQmlydGhkYXkuIElIWSDwn5KM";
+
   function tryDecode() {
     const raw = input.value.trim();
 
@@ -223,25 +242,14 @@ function showFormView() {
       return;
     }
 
-    // Attempt base64 decode
-    let decoded = "";
-    try {
-      decoded = atob(raw);
-    } catch (_) {
+    // Exact match only — no other code works
+    if (raw !== VALID_CODE) {
       setError("That's not it.");
       input.classList.add("error");
       return;
     }
 
-    // Valid base64 — reveal
-    const lines = USE_DECODED_AS_MESSAGE
-      ? decoded
-          .split("\n")
-          .filter(Boolean)
-          .map((l) => l)
-      : BIRTHDAY_MESSAGE;
-
-    revealMessage(lines);
+    revealMessage(BIRTHDAY_MESSAGE);
   }
 
   function setError(msg) {
@@ -252,10 +260,44 @@ function showFormView() {
 }
 
 /* ════════════════════════════════════════════════
+   NOTIFICATION — silent ping via web3forms
+   Fires the moment the code is successfully decoded.
+   Sends you an email so you know she opened it.
+
+   NOTE: This also fires when YOU test it locally.
+   You can ignore those — the real one will have
+   a different timestamp and referrer.
+   ════════════════════════════════════════════════ */
+function pingNotification() {
+  const timestamp = new Date().toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "full",
+    timeStyle: "short",
+  });
+
+  const data = new FormData();
+  data.append("access_key", "9fac36f0-13f3-4c52-89f3-394c80e6df1a");
+  data.append("name", "IHY — Birthday Site");
+  data.append("email", "notify@ihy.site");
+  data.append(
+    "message",
+    `She decoded the message.\n\nTime: ${timestamp}\nPage: ${window.location.href}`,
+  );
+
+  // Fire and forget — silent, no UI impact
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    body: data,
+  }).catch(() => {});
+}
+
+/* ════════════════════════════════════════════════
    VIEW C — MESSAGE REVEAL
    Fades out the form, reveals lines one by one.
    ════════════════════════════════════════════════ */
 function revealMessage(lines) {
+  // Ping immediately on successful decode
+  pingNotification();
   // Fade out form
   const formView = document.getElementById("form-view");
   formView.style.transition = "opacity 0.45s ease, transform 0.45s ease";
